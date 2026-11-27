@@ -81,6 +81,28 @@ h1 span { color: var(--merah-2); }
 .rail .st { font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; color: var(--teks-2); }
 .rail .st.done { color: var(--emas); }
 
+/* Koleksi Gorga: one seal per transformation, stars for working with little help */
+.paspor { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; background: rgba(239, 230, 210, 0.04); border: 1px solid rgba(239, 230, 210, 0.12); border-radius: 10px; padding: 10px 14px; }
+.paspor .pt { display: grid; gap: 2px; margin-right: auto; }
+.paspor .pt b { font: 700 17px/1 var(--display); color: var(--putih); }
+.paspor .pt small { font-size: 12px; color: var(--teks-2); }
+.seals { display: flex; gap: 10px; flex-wrap: wrap; }
+.seal { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; text-align: center; border: 2px dashed rgba(239, 230, 210, 0.25); color: var(--teks-2); font: 600 9.5px/1.15 var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 4px; }
+.seal.on { border: 2px solid var(--emas); color: var(--emas); background: rgba(214, 162, 74, 0.12); transform: rotate(-8deg); }
+.seal.guru { border: 2px solid var(--teks-2); transform: rotate(6deg); }
+.seal .s { display: block; letter-spacing: 0; font-size: 10px; color: var(--emas); margin-top: 2px; }
+.xp { display: grid; gap: 4px; min-width: 150px; }
+.xp span { font: 600 12px/1 var(--mono); color: var(--teks); }
+.xp i { display: block; height: 7px; border-radius: 99px; background: rgba(239, 230, 210, 0.12); overflow: hidden; }
+.xp i b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--emas), var(--merah-2)); transition: width 0.8s ease; }
+.stamp { position: fixed; z-index: 50; left: calc(50% - min(150px, 35vw)); top: calc(50% - min(150px, 35vw)); width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%;
+  border: 6px double var(--merah); color: var(--merah); background: rgba(243, 234, 217, 0.94); display: grid; place-content: center; text-align: center; gap: 2px; pointer-events: none; padding: 0 18px; }
+.stamp[hidden] { display: none; }
+.stamp b { font: 800 clamp(18px, 2.8vw, 28px)/1.05 var(--display); color: var(--tinta); }
+.stamp span { font: 600 clamp(9px, 1.2vw, 12px)/1.2 var(--body); letter-spacing: 0.16em; text-transform: uppercase; }
+.stamp em { font-style: normal; font-size: clamp(16px, 2.6vw, 26px); color: #8a5f1c; letter-spacing: 0.1em; }
+.tag.react { background: var(--kertas); color: var(--tinta); border-color: var(--garis); }
+
 /* stage */
 .stage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 960px) { .stage { grid-template-columns: minmax(0, 1fr); } }
