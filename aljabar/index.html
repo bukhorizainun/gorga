@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aljabar Nusantara — Gorga</title>
+  <meta name="description" content="Empat misi aljabar SMP dari Sunda, Jawa, Banjar, dan Bugis: pola dan ekspresi, suku sejenis, konstanta, dan prediksi, ditemani Poda.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../assets/poda.css">
+  <link rel="stylesheet" href="aljabar.css">
+</head>
+<body data-m="0">
+<div class="wrap">
+  <nav class="topbar" aria-label="Navigasi">
+    <a class="brand" href="../"><img src="../assets/logo-nila.svg" alt=""><span>gorga</span></a>
+    <span class="crumb">Aljabar · <b>Aljabar Nusantara</b></span>
+    <a class="back" href="../jenjang/?j=smp#aljabar">← Katalog SMP</a>
+  </nav>
+  <div class="ipon" aria-hidden="true"></div>
+  <header class="top">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Aljabar · SMP · Pola, ekspresi, dan prediksi</div>
+        <h1>Aljabar <em>Nusantara</em></h1>
+      </div>
+      <p class="lede">Empat misi dari empat daerah: rak angklung di Sunda, kain batik di Jawa, pasar terapung di Banjar, dan kapal pinisi di Sulawesi Selatan. Amati polanya di adegan, tulis ekspresinya, lalu ceritakan caramu kepada Poda.</p>
+    </div>
+    <div class="paspor" id="paspor" aria-label="Paspor Nusantara"></div>
+    <nav class="rail" id="rail" aria-label="Misi"></nav>
+  </header>
+
+  <main class="stage">
+    <section class="bench" aria-label="Adegan">
+      <div class="frame">
+        <div class="boardwrap" id="boardwrap">
+          <svg id="board" viewBox="0 0 200 125" role="img" aria-label="Adegan misi">
+            <defs>
+              <linearGradient id="bambu" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#9dbb5e"/><stop offset="0.5" stop-color="#cfe08f"/><stop offset="1" stop-color="#8aa94d"/>
+              </linearGradient>
+              <linearGradient id="bambuV" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9dbb5e"/><stop offset="0.5" stop-color="#cfe08f"/><stop offset="1" stop-color="#8aa94d"/>
+              </linearGradient>
+              <linearGradient id="skySunda" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#dfeaf3"/><stop offset="1" stop-color="#f6f3e4"/>
+              </linearGradient>
+              <linearGradient id="skyBanjar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbe3c4"/><stop offset="1" stop-color="#eef1e8"/>
+              </linearGradient>
+              <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4d8f91"/><stop offset="1" stop-color="#1f5a63"/>
+              </linearGradient>
+              <linearGradient id="skyBugis" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cfe0f2"/><stop offset="1" stop-color="#f4efe2"/>
+              </linearGradient>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5d8fc4"/><stop offset="1" stop-color="#2d5a8a"/>
+              </linearGradient>
+              <linearGradient id="hullWood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#b27a45"/><stop offset="1" stop-color="#7d4f27"/>
+              </linearGradient>
+              <pattern id="kawung" patternUnits="userSpaceOnUse" width="6" height="6">
+                <rect width="6" height="6" fill="#f6ead4"/>
+                <ellipse cx="3" cy="1.25" rx="0.85" ry="1.15" fill="#7a4a22"/>
+                <ellipse cx="3" cy="4.75" rx="0.85" ry="1.15" fill="#7a4a22"/>
+                <ellipse cx="1.25" cy="3" rx="1.15" ry="0.85" fill="#7a4a22"/>
+                <ellipse cx="4.75" cy="3" rx="1.15" ry="0.85" fill="#7a4a22"/>
+                <circle cx="3" cy="3" r="0.35" fill="#3d2410"/>
+                <circle cx="0" cy="0" r="0.5" fill="#c99a5c"/><circle cx="6" cy="0" r="0.5" fill="#c99a5c"/>
+                <circle cx="0" cy="6" r="0.5" fill="#c99a5c"/><circle cx="6" cy="6" r="0.5" fill="#c99a5c"/>
+              </pattern>
+              <pattern id="kawungKecil" patternUnits="userSpaceOnUse" width="6" height="6">
+                <rect width="6" height="6" fill="#e3c597"/>
+                <ellipse cx="3" cy="1.25" rx="0.85" ry="1.15" fill="#4a2a12"/>
+                <ellipse cx="3" cy="4.75" rx="0.85" ry="1.15" fill="#4a2a12"/>
+                <ellipse cx="1.25" cy="3" rx="1.15" ry="0.85" fill="#4a2a12"/>
+                <ellipse cx="4.75" cy="3" rx="1.15" ry="0.85" fill="#4a2a12"/>
+              </pattern>
+              <filter id="soft" x="-20%" y="-20%" width="140%" height="160%">
+                <feDropShadow dx="0" dy="0.8" stdDeviation="0.8" flood-color="#1c2a55" flood-opacity="0.25"/>
+              </filter>
+            </defs>
+            <g id="bgL"></g><g id="sceneL"></g><g id="hlL"></g><g id="labL"></g>
+          </svg>
+          <div class="tags" id="tags"></div>
+          <div class="stamp" id="stamp" hidden></div>
+        </div>
+      </div>
+      <div class="controls" id="controls"></div>
+    </section>
+
+    <aside class="sheet">
+      <article class="reading" id="reading" aria-live="polite"></article>
+      <section class="podabox" id="podabox" aria-label="Percakapan dengan Poda">
+        <div id="poda-top"></div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <form class="ask" id="ask">
+          <label class="ctl-label" for="say">Tulis jawaban dan alasanmu</label>
+          <textarea id="say" placeholder="Contoh: menurutku ... karena ..."></textarea>
+          <div class="ask-row">
+            <button class="btn ukir" type="submit">Kirim ke Poda</button>
+            <button class="btn soft" type="button" id="stuck">Aku bingung</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="ipon" aria-hidden="true"></div>
+    <p>Poda mengikuti tangga scaffolding Gorga: bertanya, menunjuk, memfokuskan, meminta penjelasan, Kartu Kesempatan, dan batas lima giliran per misi. Kalau AI sedang tidak tersedia, Poda memakai kalimatnya sendiri.</p>
+    <p>Tokoh dan angka di soal adalah contoh untuk belajar. Bacaan budaya bersumber dari:</p>
+    <ol>
+      <li><a href="https://warisanbudaya.kemdikbud.go.id/?ichunesco" target="_blank" rel="noopener">Warisan Budaya Takbenda Indonesia di UNESCO, Kemendikbud (angklung, batik, pinisi)</a></li>
+      <li><a href="https://journal.ugm.ac.id/wisdom/article/view/13217" target="_blank" rel="noopener">Nilai Kearifan Lokal dalam Batik Tradisional Kawung, Jurnal Wisdom UGM</a></li>
+      <li><a href="https://www.detik.com/kalimantan/wisata/d-8063763/pasar-terapung-lok-baintan-sejarah-daya-tarik-wisata-lokasi" target="_blank" rel="noopener">Pasar Terapung Lok Baintan: sejarah, daya tarik wisata, lokasi (detik.com)</a></li>
+    </ol>
+  </footer>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="../assets/poda.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

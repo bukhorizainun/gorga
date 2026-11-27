@@ -185,8 +185,8 @@
       "tr": "Cebir"
      },
      "intro": {
-      "id": "Dua misi dari pola menuju ekspresi aljabar. Setiap misi punya versi laptop dan versi HP.",
-      "en": "Two missions from patterns to algebraic expressions. Each mission has a laptop and a phone version."
+      "id": "Dua misi guru dari pola menuju ekspresi aljabar (versi laptop dan HP), ditambah misi Nusantara dari Sunda, Jawa, Banjar, dan Bugis.",
+      "en": "The teacher's two missions from patterns to algebraic expressions (laptop and phone versions), plus archipelago missions from Sunda, Java, Banjar and Bugis."
      },
      "items": [
       {
@@ -218,6 +218,23 @@
         "en": "The expression W = 3x + 5y + 20 in three SDG missions: water, energy and climate."
        },
        "cover": "covers/a9.jpg"
+      },
+      {
+       "type": "studio",
+       "href": "aljabar/",
+       "cover": "covers/aljabar-nusantara.jpg",
+       "kicker": {
+        "id": "Misi Nusantara · Poda",
+        "en": "Archipelago missions · Poda"
+       },
+       "title": {
+        "id": "Aljabar Nusantara",
+        "en": "Algebra of the Archipelago"
+       },
+       "desc": {
+        "id": "Pola, ekspresi, suku sejenis, konstanta, dan prediksi lewat rak angklung Sunda, batik kawung Jawa, pasar terapung Banjar, dan pinisi Bugis.",
+        "en": "Patterns, expressions, like terms, constants and prediction with a Sundanese angklung rack, Javanese kawung batik, a Banjar floating market and a Bugis pinisi."
+       }
       }
      ]
     },
