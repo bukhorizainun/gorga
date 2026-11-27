@@ -230,10 +230,27 @@
       "tr": "Geometri"
      },
      "intro": {
-      "id": "Bangun ruang yang bisa diputar dan dibuka jaringnya, di luar GeoGebra.",
-      "en": "Solids you can turn and unfold, outside GeoGebra."
+      "id": "Transformasi lewat motif gorga, dan bangun ruang yang bisa diputar dan dibuka jaringnya, di luar GeoGebra.",
+      "en": "Transformations with gorga motifs, and solids you can turn and unfold, outside GeoGebra."
      },
      "items": [
+      {
+       "type": "studio",
+       "href": "ukir/",
+       "cover": "covers/ukir.jpg",
+       "kicker": {
+        "id": "Transformasi · Poda",
+        "en": "Transformations · Poda"
+       },
+       "title": {
+        "id": "Ukir Gorga",
+        "en": "Ukir Gorga: Carving Transformations"
+       },
+       "desc": {
+        "id": "Translasi, refleksi, rotasi, dan dilatasi lewat motif ukiran Batak Toba di papan kayu, ditemani Poda.",
+        "en": "Translation, reflection, rotation and dilation with Batak Toba carving motifs on a wooden board, with Poda."
+       }
+      },
       {
        "type": "studio",
        "href": "geometri/",

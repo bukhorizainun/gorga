@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ukir Gorga — Gorga</title>
+  <meta name="description" content="Empat misi transformasi geometri dari motif ukiran Batak Toba: translasi, refleksi, rotasi, dan dilatasi, ditemani Poda.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../assets/poda.css">
+  <link rel="stylesheet" href="ukir.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Navigasi">
+    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt=""><span>gorga</span></a>
+    <span class="crumb">Geometri · <b>Transformasi</b></span>
+    <a class="back" href="../jenjang/?j=smp#geometri">← Katalog SMP</a>
+  </nav>
+  <header class="top">
+    <div class="brand">
+      <div>
+        <div class="eyebrow">Gorga · Transformasi geometri · SMP kelas 9</div>
+        <h1>Ukir <span>Gorga</span></h1>
+      </div>
+      <p class="lede">Empat misi dari ukiran rumah adat Batak Toba. Kamu menggeser, mencerminkan, memutar, dan memperbesar motif. Poda menemanimu berpikir, tanpa memberi jawabannya.</p>
+    </div>
+    <div class="band" aria-hidden="true"></div>
+    <nav class="rail" id="rail" aria-label="Misi"></nav>
+  </header>
+
+  <main class="stage">
+    <section class="bench" aria-label="Papan ukir">
+      <div class="frame">
+        <div class="boardwrap" id="boardwrap">
+          <svg id="board" viewBox="-9 -6.2 18 12.4" role="img" aria-label="Papan kayu dengan kisi koordinat">
+            <defs>
+              <filter id="grain" filterUnits="userSpaceOnUse" x="-9" y="-6.2" width="18" height="12.4">
+                <feTurbulence type="fractalNoise" baseFrequency="0.045 1.1" numOctaves="4" seed="7"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.05  0 0 0 0 0.02  1.5 0 0 0 -0.52"/>
+              </filter>
+              <filter id="carve" x="-20%" y="-20%" width="140%" height="140%">
+                <feOffset in="SourceAlpha" dx="0.06" dy="0.06" result="off"/>
+                <feGaussianBlur in="off" stdDeviation="0.03" result="blur"/>
+                <feComposite in="SourceAlpha" in2="blur" operator="out" result="edge"/>
+                <feFlood flood-color="#000" flood-opacity="0.6"/>
+                <feComposite in2="edge" operator="in" result="shade"/>
+                <feDropShadow in="SourceGraphic" dx="0" dy="-0.05" stdDeviation="0.05" flood-color="#000" flood-opacity="0.55" result="lift"/>
+                <feMerge><feMergeNode in="lift"/><feMergeNode in="shade"/></feMerge>
+              </filter>
+              <pattern id="hatch" patternUnits="userSpaceOnUse" width="0.28" height="0.28" patternTransform="rotate(45)">
+                <rect width="0.28" height="0.28" fill="rgba(184,50,42,0.35)"/>
+                <line x1="0" y1="0" x2="0" y2="0.28" stroke="#d4493e" stroke-width="0.09"/>
+              </pattern>
+              <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+                <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="0.5"/>
+              </radialGradient>
+            </defs>
+            <rect x="-9" y="-6.2" width="18" height="12.4" fill="#6b4126"/>
+            <rect x="-9" y="-6.2" width="18" height="12.4" filter="url(#grain)"/>
+            <rect x="-9" y="-6.2" width="18" height="12.4" fill="url(#vignette)"/>
+            <g id="gridL"></g>
+            <g id="world" transform="scale(1,-1)">
+              <g id="frameL"></g><g id="hlL"></g><g id="origL"></g><g id="copiesL"></g><g id="ghostL"></g><g id="marksL"></g>
+            </g>
+            <g id="tickL"></g>
+            <g id="labL"></g>
+          </svg>
+          <canvas id="dust"></canvas>
+          <div class="tags" id="tags"></div>
+        </div>
+      </div>
+      <div class="controls" id="controls"></div>
+    </section>
+
+    <aside class="sheet">
+      <article class="reading" id="reading" aria-live="polite"></article>
+      <section class="podabox" id="podabox" aria-label="Percakapan dengan Poda">
+        <div id="poda-top"></div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <form class="ask" id="ask">
+          <label class="ctl-label" for="say" style="color:var(--tinta-2)">Tulis jawaban dan alasanmu</label>
+          <textarea id="say" placeholder="Contoh: menurutku ... karena ..."></textarea>
+          <div class="ask-row">
+            <button class="btn send" type="submit">Kirim ke Poda</button>
+            <button class="btn soft" type="button" id="stuck">Aku bingung</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="band" aria-hidden="true" style="height:8px;background-size:8px 4px,8px 4px,8px 4px,8px 4px;background-position:0 0,0 0,0 4px,0 4px"></div>
+    <p>Poda mengikuti tangga scaffolding Gorga: bertanya, menunjuk, memfokuskan, meminta penjelasan, Kartu Kesempatan, dan batas lima giliran per misi. Kalau AI sedang tidak tersedia, Poda memakai kalimatnya sendiri.</p>
+    <p>Motif di papan adalah stilisasi geometris untuk belajar, bukan salinan ukiran asli. Bacaan budaya bersumber dari:</p>
+    <ol>
+      <li><a href="https://media.neliti.com/media/publications/298441-makna-seni-ukiran-gorga-pada-rumah-adat-721b1a51.pdf" target="_blank" rel="noopener">Makna seni ukiran gorga pada rumah adat Batak (Neliti, PDF)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Gorga_(art)" target="_blank" rel="noopener">Gorga (art), Wikipedia</a></li>
+      <li><a href="https://www.iwarebatik.org/en-desa-na-ualu/" target="_blank" rel="noopener">Desa Na Ualu, iWareBatik</a></li>
+      <li><a href="https://ejournal.undiksha.ac.id/index.php/JERE/article/view/66787" target="_blank" rel="noopener">Exploring Ethnomathematics in Batak Toba Carvings for Locally-based Mathematics Teaching Material, Journal of Educational Research and Evaluation</a></li>
+      <li><a href="https://arxiv.org/abs/2212.11788" target="_blank" rel="noopener">A systematic literature review on ethnomathematics in geometry (arXiv)</a></li>
+    </ol>
+  </footer>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="../assets/poda.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
