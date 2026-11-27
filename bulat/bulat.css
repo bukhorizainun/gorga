@@ -247,3 +247,8 @@ svg .credit { font: 500 9px/1 var(--sans); fill: rgba(255, 255, 255, .85); }
 .sound-toggle[aria-pressed="false"] { opacity: .55; }
 .peta-link { font-size: 13px; color: var(--nila-3, #5f6994); text-decoration: none; }
 .peta-link:hover { color: var(--nila, #1c2a55); }
+
+/* the top bar wraps on a phone instead of pushing the page sideways */
+header.top { flex-wrap: wrap; row-gap: 8px; }
+.top-right { flex-wrap: wrap; row-gap: 6px; }
+@media (max-width: 560px) { header.top .crumb { display: none; } }
