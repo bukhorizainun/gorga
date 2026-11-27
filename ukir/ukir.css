@@ -209,6 +209,11 @@ input[type="range"] { accent-color: var(--emas); width: min(220px, 100%); }
 .crumb b { color: var(--putih); font-weight: 600; }
 .topbar a.back { color: var(--teks-2); font-size: 13px; text-decoration: none; }
 .topbar a.back:hover { color: var(--putih); }
+.top-right { display: flex; align-items: center; gap: 14px; }
+.sound-toggle { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 5px 11px; font: 600 12.5px/1 var(--body); cursor: pointer; opacity: 0.85; display: inline-flex; gap: 6px; align-items: center; }
+.sound-toggle:hover { opacity: 1; }
+.sound-toggle[aria-pressed="false"] { opacity: 0.6; }
+.top-right .sound-toggle { color: var(--teks-2); }
 .kabar { align-self: stretch; background: var(--hitam); color: var(--putih); border-radius: 10px; overflow: hidden; }
 .kabar .band { height: 10px; background-size: 10px 5px, 10px 5px, 10px 5px, 10px 5px; background-position: 0 0, 0 0, 0 5px, 0 5px; }
 .kabar div.in { padding: 12px 14px 14px; display: grid; gap: 6px; }
