@@ -185,3 +185,6 @@ footer ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
   .reading { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .msg.typing p span { animation: none; opacity: 0.6; } }
+
+/* labels never block taps on the instrument under them */
+#board text { pointer-events: none; }

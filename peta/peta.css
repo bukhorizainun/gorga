@@ -1,0 +1,114 @@
+/* Peta Nusantara: a light school atlas. Porcelain land, indigo borders, provinces that turn gold
+   when their missions are done. Pins are real buttons so they stay tappable on a phone. */
+:root {
+  --porselen: #f4f5fa;
+  --putih: #ffffff;
+  --nila: #1c2a55;
+  --nila-2: #3c4a7c;
+  --nila-3: #5f6994;
+  --garis: #dfe3ef;
+  --laut: #e6ebf5;
+  --darat: #fbfbfd;
+  --batas: #c3cbe0;
+  --emas: #c39a52;
+  --emas-2: #8a5f1c;
+  --emas-soft: #f3ead8;
+  --c-bilangan: #2d4e8a;
+  --c-aljabar: #4f7a3a;
+  --c-geometri: #a3342b;
+  --c-data: #6a4c93;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Onest", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; font-variant-numeric: lining-nums; }
+body { margin: 0; background: var(--porselen); color: var(--nila); font: 16px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 40px; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--emas); outline-offset: 2px; }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.topbar .brand { display: flex; align-items: center; gap: 8px; color: var(--nila); text-decoration: none; font: 600 24px/1 var(--serif); }
+.topbar .brand img { width: 28px; height: 28px; }
+.crumb { font-size: 13px; color: var(--nila-3); }
+.crumb b { color: var(--nila); font-weight: 600; }
+.topbar a.back { color: var(--nila-3); font-size: 13px; text-decoration: none; }
+.ipon { height: 8px; background: linear-gradient(135deg, transparent 50%, var(--emas) 50%) 0 0 / 12px 8px repeat-x, linear-gradient(225deg, transparent 50%, var(--emas) 50%) 0 0 / 12px 8px repeat-x; }
+
+.head { display: flex; align-items: end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-block: 22px 14px; }
+.eyebrow { font: 600 11px/1.2 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--emas-2); }
+h1 { font: 600 clamp(2.6rem, 6.4vw, 4.6rem)/0.95 var(--serif); margin: 8px 0 0; }
+h1 em { font-style: italic; color: var(--emas-2); }
+.tally { display: grid; gap: 6px; min-width: min(360px, 100%); }
+.tally .nums { display: flex; gap: 22px; flex-wrap: wrap; }
+.tally .n { display: grid; }
+.tally .n b { font: 600 34px/1 var(--serif); }
+.tally .n span { font-size: 12px; color: var(--nila-3); }
+.tally .bar { height: 6px; border-radius: 99px; background: var(--garis); overflow: hidden; }
+.tally .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--emas), var(--emas-2)); transition: width 1s ease; }
+
+.atlas { position: relative; background: var(--putih); border: 1px solid var(--garis); border-radius: 20px; padding: 14px; display: grid; gap: 10px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { border: 1px solid var(--garis); background: var(--putih); color: var(--nila-2); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; }
+.filters button i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.filters button[aria-pressed="true"] { background: var(--nila); color: var(--porselen); border-color: var(--nila); }
+.mapbox { position: relative; border-radius: 14px; overflow: hidden; background: var(--laut); aspect-ratio: 1020 / 406; max-width: 100%; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#map .sea-grid line { stroke: #d6deee; stroke-width: 0.6; }
+#map .nb path { fill: #eef1f7; stroke: #d3d9e8; stroke-width: 0.5; }
+#map .prov path { fill: var(--darat); stroke: var(--batas); stroke-width: 0.5; stroke-linejoin: round; transition: fill 0.4s; }
+#map .prov path.has { fill: #eef0f8; }
+#map .prov path.lit { fill: #f0dcb0; }
+#map .prov path.full { fill: var(--emas); }
+#map .prov path.dim { opacity: 0.55; }
+.mapnote { margin: 0; font-size: 12px; color: var(--nila-3); }
+
+.pin { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: transparent; display: grid; place-items: center; }
+.pin svg { width: 30px; height: 30px; display: block; overflow: visible; }
+.pin .face { fill: var(--putih); stroke: var(--nila); stroke-width: 1.5; }
+.pin .track { fill: none; stroke: var(--garis); stroke-width: 3; }
+.pin .prog { fill: none; stroke: var(--emas); stroke-width: 3; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 15px 15px; transition: stroke-dashoffset 0.8s ease; }
+.pin .cnt { font: 700 11px/1 var(--sans); fill: var(--nila); }
+.pin.all .face { fill: var(--emas); stroke: var(--emas-2); }
+.pin.dim { opacity: 0.25; pointer-events: none; }
+.pin .lab { position: absolute; top: 31px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 11px/1 var(--sans); color: var(--nila); background: rgba(255, 255, 255, 0.82); padding: 2px 5px; border-radius: 4px; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 2; }
+.pin:hover .lab, .pin:focus-visible .lab { opacity: 1; }
+.pin:hover .face, .pin[aria-expanded="true"] .face { stroke: var(--emas-2); stroke-width: 2.4; }
+@media (max-width: 720px) { .pin .lab { display: none; } }
+
+.card { position: absolute; z-index: 5; width: min(320px, 86%); max-height: calc(100% - 16px); overflow-y: auto; background: var(--putih); border-radius: 14px; box-shadow: 0 18px 40px -18px rgba(28, 42, 85, 0.55); overflow: hidden; border: 1px solid var(--garis); }
+.card img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; }
+.card .band { height: 6px; }
+.card .in { padding: 12px 14px 14px; display: grid; gap: 8px; }
+.card .place { font: 600 20px/1.1 var(--serif); }
+.card .prov-n { font-size: 12px; color: var(--nila-3); }
+.card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.card li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--porselen); }
+.card li .m { font-weight: 600; font-size: 14px; }
+.card li .s { font-size: 12px; color: var(--nila-3); grid-column: 1; }
+.card li .st { font: 600 12px/1 var(--mono); color: var(--emas-2); grid-row: 1; grid-column: 2; }
+.card li a { grid-column: 2; grid-row: 2; font-size: 12.5px; font-weight: 600; color: var(--nila); text-decoration: none; }
+.card li a:hover { text-decoration: underline; }
+.card .close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.9); cursor: pointer; font-size: 16px; color: var(--nila); }
+.card .credit { font-size: 10.5px; color: var(--nila-3); }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; margin-top: 20px; align-items: start; }
+@media (max-width: 900px) { .lower { grid-template-columns: minmax(0, 1fr); } }
+.poda-next { background: var(--putih); border: 1px solid var(--garis); border-radius: 18px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+.poda-next .bub { display: grid; gap: 8px; }
+.poda-next p { margin: 0; background: var(--porselen); border-radius: 16px; border-bottom-left-radius: 5px; padding: 10px 13px; font-size: 14.5px; }
+.poda-next a { justify-self: start; background: var(--nila); color: var(--porselen); text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 14px; border-radius: 10px; }
+.list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .list { grid-template-columns: minmax(0, 1fr); } }
+.page { background: var(--putih); border: 1px solid var(--garis); border-radius: 16px; padding: 14px 16px; display: grid; gap: 6px; text-decoration: none; color: var(--nila); transition: border-color 0.2s, box-shadow 0.2s; }
+.page:hover { border-color: var(--nila-3); box-shadow: 0 12px 26px -18px rgba(28, 42, 85, 0.5); }
+.page .t { display: flex; align-items: center; gap: 8px; font: 600 11px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.page .t i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.page b { font: 600 22px/1.1 var(--serif); }
+.page .p { font-size: 13px; color: var(--nila-3); }
+.page .meter { height: 5px; border-radius: 99px; background: var(--garis); overflow: hidden; }
+.page .meter i { display: block; height: 100%; background: var(--emas); }
+footer { margin-top: 28px; display: grid; gap: 10px; color: var(--nila-3); font-size: 13px; }
+footer p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .pin .prog, .tally .bar i, #map .prov path { transition: none; } }
+@media (max-width: 720px) { .card { position: static; width: 100%; max-height: none; box-shadow: none; } }

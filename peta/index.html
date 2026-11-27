@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Peta Nusantara — Gorga</title>
+  <meta name="description" content="Semua misi matematika Gorga di peta Indonesia. Setiap provinsi menyala ketika misinya selesai.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../assets/poda.css">
+  <link rel="stylesheet" href="peta.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Navigasi">
+    <a class="brand" href="../"><img src="../assets/logo-nila.svg" alt=""><span>gorga</span></a>
+    <span class="crumb">SMP · <b>Peta Nusantara</b></span>
+    <a class="back" href="../jenjang/?j=smp">← Katalog SMP</a>
+  </nav>
+  <div class="ipon" aria-hidden="true"></div>
+
+  <header class="head">
+    <div>
+      <div class="eyebrow">Atlas misi matematika</div>
+      <h1>Peta <em>Nusantara</em></h1>
+    </div>
+    <div class="tally" id="tally" aria-live="polite"></div>
+  </header>
+
+  <section class="atlas" aria-label="Peta misi">
+    <div class="filters" id="filters" role="group" aria-label="Saring topik"></div>
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Peta Indonesia dengan titik misi"></svg>
+    </div>
+    <div class="card" id="card" hidden></div>
+    <p class="mapnote">Batas provinsi: Natural Earth 1:10m (domain publik), 33 provinsi sebelum pemekaran Papua 2022. Titik menunjukkan lokasi cerita tiap misi.</p>
+  </section>
+
+  <section class="lower">
+    <div class="poda-next" id="poda-next"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <footer>
+    <div class="ipon" aria-hidden="true"></div>
+    <p>Kemajuan dibaca dari perangkat ini saja: setiap halaman misi menyimpan bintangnya sendiri di peramban. Foto: Wikimedia Commons, kredit di halaman misinya.</p>
+  </footer>
+</div>
+<script src="../assets/nusantara/peta.js"></script>
+<script src="../aljabar/vendor/gsap.min.js"></script>
+<script src="../assets/poda.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -63,6 +63,38 @@
    },
    "topics": [
     {
+     "id": "peta",
+     "name": {
+      "id": "Peta Nusantara",
+      "en": "Archipelago Map",
+      "de": "Archipel-Karte",
+      "tr": "Takımada Haritası"
+     },
+     "intro": {
+      "id": "Semua misi Nusantara di satu peta Indonesia. Setiap provinsi menyala ketika misinya selesai.",
+      "en": "Every archipelago mission on one map of Indonesia. Each province lights up when its missions are done."
+     },
+     "items": [
+      {
+       "type": "studio",
+       "href": "peta/",
+       "cover": "covers/peta-nusantara.jpg",
+       "kicker": {
+        "id": "Atlas misi",
+        "en": "Mission atlas"
+       },
+       "title": {
+        "id": "Peta Nusantara",
+        "en": "Archipelago Map"
+       },
+       "desc": {
+        "id": "Dari Danau Toba sampai Bali: lihat misi mana yang sudah kamu selesaikan, lalu pilih perjalanan berikutnya bersama Poda.",
+        "en": "From Lake Toba to Bali: see which missions you have done and pick the next trip with Poda."
+       }
+      }
+     ]
+    },
+    {
      "id": "bilangan",
      "name": {
       "id": "Bilangan",
@@ -173,6 +205,23 @@
         "en": "Estimating decimal products by rounding and with an area model."
        },
        "cover": "covers/a7.jpg"
+      },
+      {
+       "type": "studio",
+       "href": "bulat/",
+       "cover": "covers/bulat-nusantara.jpg",
+       "kicker": {
+        "id": "Misi Nusantara · Poda",
+        "en": "Archipelago missions · Poda"
+       },
+       "title": {
+        "id": "Bilangan Bulat Nusantara",
+        "en": "Integers of the Archipelago"
+       },
+       "desc": {
+        "id": "Lima tempat, lima masalah nyata: ikan ihan di Toba, embun upas di Dieng, bank sampah, gambut Kalimantan, dan pesisir Jakarta yang turun.",
+        "en": "Five places, five real problems: the ihan of Toba, frost at Dieng, a waste bank, Kalimantan peat and the sinking Jakarta coast."
+       }
       }
      ]
     },
@@ -283,6 +332,38 @@
        "desc": {
         "id": "Kubus, balok, prisma, limas, tabung, kerucut, dan bola: volume, luas permukaan, jaring-jaring, dan rumus Euler.",
         "en": "Cube, cuboid, prism, pyramid, cylinder, cone and sphere: volume, surface area, nets and Euler's formula."
+       }
+      }
+     ]
+    },
+    {
+     "id": "data",
+     "name": {
+      "id": "Data & Peluang",
+      "en": "Data & Chance",
+      "de": "Daten & Wahrscheinlichkeit",
+      "tr": "Veri ve Olasılık"
+     },
+     "intro": {
+      "id": "Median dari waktu reaksimu sendiri, pencilan di Karapan Sapi, kocokan arisan, dan ruang sampel uang kepeng Bali.",
+      "en": "The median of your own reaction times, an outlier at the bull race, an arisan draw and the sample space of Balinese kepeng coins."
+     },
+     "items": [
+      {
+       "type": "studio",
+       "href": "data/",
+       "cover": "covers/data-nusantara.jpg",
+       "kicker": {
+        "id": "Misi Nusantara · Poda",
+        "en": "Archipelago missions · Poda"
+       },
+       "title": {
+        "id": "Data & Peluang Nusantara",
+        "en": "Data & Chance of the Archipelago"
+       },
+       "desc": {
+        "id": "Riau, Madura, arisan, dan Bali: data yang sebagian datang darimu sendiri, dengan simulasi sampai ribuan percobaan.",
+        "en": "Riau, Madura, arisan and Bali: data partly from you, with simulations of thousands of trials."
        }
       }
      ]

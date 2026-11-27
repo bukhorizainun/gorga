@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilangan Bulat Nusantara — Gorga</title>
+  <meta name="description" content="Lima misi bilangan bulat dari Danau Toba sampai pesisir Jakarta, dengan adegan interaktif dan Poda, teman belajar yang bertanya balik.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/poda.css">
+  <link rel="stylesheet" href="bulat.css">
+  <script src="../assets/i18n.js"></script>
+  <script>
+    window.BULAT_I18N = {
+      id: {},
+      en: {
+        _title: "Integers of the Archipelago — Gorga",
+        crumb: "Numbers · <b>Integers</b>",
+        h1: "Integers, from Lake Toba to the Jakarta coast.",
+        lead: "Five places in Indonesia, five real problems: an endangered fish, frost on potato fields, plastic waste, peat fires and a sinking coast. Play each scene, find the pattern, then tell Poda how you worked it out.",
+        start: "Start the journey",
+        mapCap: "Follow the gold route. Every pin is one mission.",
+        listH: "The five missions",
+        back: "← Mission map",
+        hintPre: "Try it:",
+        reset: "↺ Reset scene",
+        stamp: "Mission complete",
+        toChat: "💬 Answer Poda",
+        help: "🤔 I'm confused",
+        seeQ: "📝 See the question",
+        ph: "Write your answer and how you got it… (casual is fine)",
+        foot: "Gorga · Integers of the Archipelago · local preview",
+      },
+    };
+  </script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/Draggable.min.js"></script>
+</head>
+<body data-view="map">
+  <header class="top">
+    <a class="brand" href="../"><img src="../assets/logo-nila.svg" alt=""><span>gorga</span></a>
+    <span class="crumb" data-i18n="crumb">Bilangan · <b>Bilangan Bulat</b></span>
+    <div class="top-right">
+      <a class="peta-link" href="../peta/">Peta Nusantara</a>
+      <div class="stars" title="★"><span aria-hidden="true">★</span><span id="star-count">0 / 5</span><i><b id="star-bar"></b></i></div>
+      <div class="langs" role="group" aria-label="Bahasa / Language"><a href="?lang=id" data-set-lang="id">ID</a><a href="?lang=en" data-set-lang="en">EN</a></div>
+    </div>
+  </header>
+  <div class="ipon-band" aria-hidden="true"></div>
+
+  <!-- ===================== PETA ===================== -->
+  <main id="map">
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-i18n="h1">Bilangan bulat, dari Danau Toba sampai pesisir Jakarta.</h1>
+        <p class="lead" data-i18n="lead">Lima tempat di Indonesia, lima masalah nyata: ikan yang terancam punah, embun beku di ladang kentang, sampah plastik, kebakaran gambut, dan pesisir yang tenggelam. Mainkan tiap adegan, temukan polanya, lalu ceritakan caramu ke Poda.</p>
+        <button type="button" id="start" class="cta" data-i18n="start">Mulai perjalanan</button>
+      </div>
+      <figure class="map-wrap">
+        <svg id="nusantara" viewBox="-10 -10 1020 406" role="img" aria-label="Peta Nusantara dengan lima misi"></svg>
+        <div id="hero-poda" class="hero-poda" aria-hidden="true"></div>
+        <figcaption data-i18n="mapCap">Ikuti jalur emas. Tiap titik adalah satu misi.</figcaption>
+      </figure>
+    </section>
+
+    <section class="missions">
+      <h2 data-i18n="listH">Lima misi</h2>
+      <ol id="mission-list" class="rows"></ol>
+    </section>
+  </main>
+
+  <!-- ===================== MISI ===================== -->
+  <main id="mission" hidden>
+    <div class="m-bar">
+      <button type="button" id="back" class="ghost" data-i18n="back">← Peta misi</button>
+      <span class="m-meta"><span id="m-no"></span> · <span id="m-place"></span></span>
+    </div>
+    <div class="m-grid">
+      <section class="stage">
+        <span id="m-op" class="op-tag"></span>
+        <h1 id="m-title"></h1>
+        <div id="m-story" class="story"></div>
+        <div class="scene-wrap">
+          <div id="scene" class="scene"></div>
+          <div id="scene-say" class="scene-say" aria-live="polite"><p></p></div>
+          <div id="stamp" class="stamp" aria-hidden="true"><b>★</b><span data-i18n="stamp">Misi selesai</span></div>
+        </div>
+        <div class="scene-foot">
+          <p class="hint"><span data-i18n="hintPre">Coba:</span> <span id="m-hint"></span></p>
+          <button type="button" id="reset-scene" class="ghost small" data-i18n="reset">↺ Ulang adegan</button>
+        </div>
+        <aside id="news" class="news" hidden>
+          <h3></h3><p></p><small class="src"></small>
+        </aside>
+      </section>
+
+      <button type="button" id="to-chat" class="to-chat" data-i18n="toChat">💬 Jawab ke Poda</button>
+      <aside class="chat" aria-label="Poda">
+        <div id="chat-head"></div>
+        <div id="chat-log" class="log" aria-live="polite"></div>
+        <div class="quick">
+          <button type="button" id="quick-help" data-q="aku bingung, kasih petunjuk dong" data-i18n="help">🤔 Aku bingung</button>
+          <button type="button" data-q="soal" data-i18n="seeQ">📝 Lihat soal</button>
+        </div>
+        <form id="chat-form" class="composer">
+          <textarea id="answer" rows="2" data-i18n-ph="ph" placeholder="Tulis jawaban dan caramu… (boleh santai)"></textarea>
+          <button id="send" type="submit" aria-label="Kirim / Send">➤</button>
+        </form>
+        <button type="button" id="next-mission" class="cta wide" hidden></button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot" data-i18n="foot">Gorga · Bilangan Bulat Nusantara · pratinjau lokal</footer>
+
+  <script src="../assets/poda.js"></script>
+  <script src="../assets/nusantara/peta.js"></script>
+  <script src="../assets/suara.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
